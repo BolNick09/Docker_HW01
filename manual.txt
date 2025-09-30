@@ -1,3 +1,9 @@
 Собрать проект командой
 docker-compose up -d
+или
+1. docker build -t my-php-app .
+2. docker network create app-network
+3. docker run -d --name mysql --network app-network -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=testdb -v mysql-data:/var/lib/mysql -p 3306:3306 mysql:8.0
+4. docker run -d --name php-app --network app-network -p 8080:80 -v app-data:/var/www/html -e DB_HOST=mysql -e DB_NAME=testdb -e DB_USER=root -e DB_PASSWORD=password my-php-app
+
 Проверить работоспосодность на http://localhost:8080

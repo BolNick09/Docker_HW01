@@ -6,10 +6,10 @@ echo "<p>Текущее время: " . date('Y-m-d H:i:s') . "</p>";
 // Проверка подключения к базе данных
 try 
 {
-    $host = getenv('DB_HOST') ?: 'mysql';
+    $host = getenv('DB_HOST') ?: 'localhost';
     $dbname = getenv('DB_NAME') ?: 'testdb';
-    $username = getenv('DB_USER') ?: 'dockerRoot';
-    $password = getenv('DB_PASSWORD') ?: 'password';
+    $username = getenv('DB_USER') ?: 'root';
+    $password = getenv('DB_PASSWORD') ?: '';
     
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
