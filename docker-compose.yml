@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # PHP веб-приложение
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    networks:
+      - app-network
+    volumes:
+      - app-data:/var/www/html
+    depends_on:
+      - mysql
+    environment:
+      - DB_HOST=mysql
+      - DB_NAME=testdb
+      - DB_USER=dockerRoot
+      - DB_PASSWORD=password
+
+  # MySQL база данных
+  mysql:
+    image: mysql:8.0
+    networks:
+      - app-network
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=testdb
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  app-data:
+    driver: local
+  mysql-data:
+    driver: local
